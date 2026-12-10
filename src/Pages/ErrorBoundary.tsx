@@ -4,7 +4,7 @@ import Button from '@/Components/Atoms/Button'
 import '@/index.css'
 
 export default function ErrorBoundary() {
-  let navigate = useNavigate();
+  const navigate = useNavigate();
   
   return (
     <main className='min-h-svh px-[clamp(1rem,10vw,20rem)] grid place-content-center'>
