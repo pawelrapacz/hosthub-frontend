@@ -1,14 +1,14 @@
-export interface Property {
+export type Property = {
   id: number;
   name: string;
   description: string;
-  equipment: string;
-  cleaningChecklist: string;
+  equipment?: string | null;
+  cleaningChecklist?: string | null;
   basePrice: number;
   address: string;
   maxGuests: number;
-  roomCount: number;
+  roomCount?: number | null;
   minNights: number;
-  maxNights: number;
-  active: boolean;
-}
+  maxNights?: number | null;
+  active?: boolean | null;
+};

@@ -6,6 +6,7 @@ import ErrorBoundary from '@/Pages/ErrorBoundary';
 import Properties from '@/Pages/Properties';
 import Reservations from '@/Pages/Reservations';
 import PropertyDetails from './Pages/PropertyDetails';
+import PropertiesCMS from './Pages/cms/PropertiesCMS';
 
 const router = createBrowserRouter([
   {
@@ -28,6 +29,10 @@ const router = createBrowserRouter([
             Component: PropertyDetails
           }
         ]
+      },
+      {
+        path: '/cms/properties',
+        Component: PropertiesCMS,
       },
       {
         path: '/reservations',
