@@ -7,6 +7,7 @@ import { Password, Username } from '@/Components/Atoms/Inputs';
 export default function Login() {
   const auth = useAuth();
   const usernameRef = useRef<HTMLInputElement | null>(null);
+  const passwordRef = useRef<HTMLInputElement | null>(null);
   const errorRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -20,10 +21,6 @@ export default function Login() {
     usernameRef.current?.focus();
   }, [])
 
-  useEffect(() => {
-    setErrorMsg('');
-  }, [username, password])
-
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -32,6 +29,7 @@ export default function Login() {
       navigate(from, { replace: true });
     } catch (err) {
       setPassword('');
+      passwordRef.current?.focus();
       setErrorMsg(err instanceof Error ? err.message : 'Nieznany błąd');
     }
   };
@@ -50,9 +48,9 @@ export default function Login() {
             {errorMsg}
           </p>)
         }
-        <form method='post' onSubmit={handleSubmit} className='flex flex-col gap-5 items-center *:w-70'>
+        <form onSubmit={handleSubmit} className='flex flex-col gap-5 items-center *:w-70'>
           <Username id='username' ref={usernameRef} onChange={e => setUsername(e.target.value)} value={username} />
-          <Password id='password' onChange={e => setPassword(e.target.value)} value={password} />
+          <Password id='password' ref={passwordRef} onChange={e => setPassword(e.target.value)} value={password} />
           <Button onClick={() => {}}>Sign in</Button>
         </form>
       </div>
