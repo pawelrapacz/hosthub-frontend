@@ -1,5 +1,6 @@
 import './index.css'
 import NavButton from "./Components/Atoms/NavButton";
+import UserMenu from './Components/UserMenu';
 
 function App() {
 
@@ -21,6 +22,9 @@ function App() {
 
       <NavButton href={"cms/properties"} className="mt-5">CMS</NavButton>
 
+      <div className='mt-5'>
+        <UserMenu />
+      </div>
     </div>
   );
 }

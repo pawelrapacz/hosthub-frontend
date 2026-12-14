@@ -5,13 +5,13 @@ import Button from './Button';
 interface Props
 extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
-  href: String;
+  href: string;
 }
 
 export default function NavButton({children, href, ...props} :Props) {
 
   return (
-    <NavLink to={"/"+href}>
+    <NavLink to={href}>
       <Button
       {...props}
       >
