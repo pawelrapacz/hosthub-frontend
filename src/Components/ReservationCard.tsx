@@ -11,14 +11,16 @@ export default function ReservationCard({ reservation }: { reservation: UserRese
   }).days;
 
   return (
-    <article className='p-5 m-auto w-3/4 border-2 my-3'>
-      <h2 className='text-2xl font-bold mb-2'>
-        <Link to={`/reservations/${reservation.id}`}>{reservation.offer?.name}</Link>
-      </h2>
-      <span className='text-gray-600 inline-block'>
+    <article className="rounded-card border border-border bg-surface p-5 shadow-sm">
+      <div className="flex items-start justify-between gap-2 mb-1">
+        <Link to={`/reservation/${reservation.id}`}>
+          <h2 className="font-display text-2xl font-bold leading-tight">{reservation.offer?.name}</h2>
+        </Link>
+      </div>
+      <span className='text-gray-600 text-sm inline-block'>
         {reservation.beginDate}&nbsp;&ndash;&nbsp;{reservation.endDate}
       </span>
-      <div className='flex items-end gap-[clamp(2rem,5vw,5rem)] mt-4'>
+      <div className='flex items-end gap-[clamp(2rem,5vw,5rem)] mt-3'>
         <div>
           Liczba gości: {reservation.guestCount}
         </div>

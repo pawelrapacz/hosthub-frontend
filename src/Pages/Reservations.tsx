@@ -8,11 +8,12 @@ export default function Reservations() {
 
   useEffect(() => {
     api.get<UserReservation[]>(`/users/me/reservations`)
-      .then(setReservations)
-      .catch(() => {});
+      .then(setReservations);
   }, []);
 
   return (
-      reservations.map(reservation => (<ReservationCard key={reservation.id} reservation={reservation}/>))
+    <div className='mt-5 mx-10 flex gap-4 flex-col'>
+      {reservations.map(reservation => (<ReservationCard key={reservation.id} reservation={reservation}/>))}
+    </div>
   );
 }
