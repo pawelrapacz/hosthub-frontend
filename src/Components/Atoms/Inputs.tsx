@@ -12,7 +12,6 @@ export function Input(props: ComponentProps<'input'>) {
 export function Username(props: ComponentProps<'input'>) {
   return (
     <Input
-      type='text'
       placeholder='Login'
       autoComplete='username'
       autoCorrect='off'

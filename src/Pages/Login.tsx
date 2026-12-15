@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import useAuth from '@/Hooks/useAuth';
 import Button from '@/Components/Atoms/Button';
 import { Password, Username } from '@/Components/Atoms/Inputs';
@@ -51,7 +51,10 @@ export default function Login() {
         <form onSubmit={handleSubmit} className='flex flex-col gap-5 items-center *:w-70'>
           <Username id='username' ref={usernameRef} onChange={e => setUsername(e.target.value)} value={username} />
           <Password id='password' ref={passwordRef} onChange={e => setPassword(e.target.value)} value={password} />
-          <Button onClick={() => {}}>Sign in</Button>
+          <Button onClick={() => {}}>Zaloguj się</Button>
+          <p className='text-center text-sm'>
+            Nie masz konta? <Link className='text-blue-600 underline hover:text-blue-800' to='/register'>Zarejestruj się</Link>
+          </p>
         </form>
       </div>
     </main>

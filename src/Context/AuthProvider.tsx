@@ -1,3 +1,4 @@
+import { api } from '@/Core/Api/api';
 import type { User } from '@/Types/user';
 import { createContext, useCallback, useEffect, useState, type ReactNode } from 'react';
 
@@ -15,41 +16,19 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/users/me')
-      .then(res => (res.ok ? res.json() : null))
+    api.get<User>('/users/me')
       .then(setUser)
-      .catch(() => {
-        setUser(null);
-      })
+      .catch(() => {})
       .finally(() => setIsLoading(false));
   }, []);
 
   const login = useCallback(async (username: string, password: string) => {
-    const res = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, password }),
-    }).catch(() => {throw new Error('Nieudane połączenie')});
-
-    if (res.status === 400)
-      throw new Error('Brakujący login lub hasło');
-    if (res.status === 401)
-      throw new Error('Błędny login lub hasło');
-    if (!res.ok)
-      throw new Error('Nieznany błąd');
-
-    const me = await fetch('/api/users/me');
-    if (!me.ok)
-      throw new Error('Nie udało się pobrać użytkownika');
-
-    setUser(await me.json());
+    await api.post('/auth/login', {username, password});
+    await api.get<User>('/users/me').then(setUser);
   }, []);
 
   const logout = useCallback(async () => {
-    const res = await fetch('/api/auth/logout');
-    if (!res.ok)
-      throw new Error('Nie udało się wylogować')
-    
+    await api.get('/auth/logout')
     setUser(null);
   }, []);
 

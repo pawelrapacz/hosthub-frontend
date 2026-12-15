@@ -10,6 +10,7 @@ import PropertyDetails from './Pages/PropertyDetails';
 import PropertiesCMS from './Pages/cms/PropertiesCMS';
 import Login from '@/Pages/Login';
 import Logout from '@/Pages/Logout';
+import Register from '@/Pages/Register';
 // import RequireAuth from './Components/RequireAuth';
 
 const router = createBrowserRouter([
@@ -54,6 +55,10 @@ const router = createBrowserRouter([
       {
         path: '/logout',
         Component: Logout
+      },
+      {
+        path: '/register',
+        Component: Register
       }
     ]
   }
