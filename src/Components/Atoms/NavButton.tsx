@@ -1,6 +1,7 @@
 import type { ReactNode, ButtonHTMLAttributes } from 'react';
 import { NavLink } from 'react-router';
 import Button from './Button';
+import { cn } from 'cn';
 
 interface Props
 extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -8,11 +9,10 @@ extends ButtonHTMLAttributes<HTMLButtonElement> {
   href: string;
 }
 
-export default function NavButton({children, href, ...props} :Props) {
-
+export default function NavButton({children, href, className, ...props} :Props) {
   return (
-    <NavLink to={href}>
-      <Button
+    <NavLink to={href} className={cn('inline-block', className)}>
+      <Button className='w-full'
       {...props}
       >
         {children}

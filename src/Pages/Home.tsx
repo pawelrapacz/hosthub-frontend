@@ -1,5 +1,4 @@
 import NavButton from "@/Components/Atoms/NavButton";
-import UserMenu from '@/Components/UserMenu';
 import useAuth from '@/Hooks/useAuth';
 
 export default function Home() {
@@ -19,15 +18,11 @@ export default function Home() {
       { user &&
         <p>Witaj {user.name}!</p>
       }
-      <NavButton href={"properties"} className="mt-5">
+      <NavButton href={"offers"} className="mt-5">
         Sprawdź dostępne lokale
       </NavButton>
 
       <NavButton href={"cms/properties"} className="mt-5">CMS</NavButton>
-
-      <div className='mt-5'>
-        <UserMenu />
-      </div>
     </div>
   );
 }

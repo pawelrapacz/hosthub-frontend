@@ -9,12 +9,9 @@ const router = createBrowserRouter([
     ErrorBoundary: ErrorBoundary,
     Component: Outlet,
     children: [
-      ...publicRoutes,
+      publicRoutes,
       ...authRoutes,
-      {
-        path: 'cms',
-        children: cmsRoutes
-      }
+      cmsRoutes
     ]
   }
 ]);

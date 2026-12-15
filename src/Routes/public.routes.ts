@@ -1,23 +1,41 @@
+import Layout from '@/Components/Layout';
+import RequireAuth from '@/Components/RequireAuth';
 import Home from '@/Pages/Home';
-import Properties from '@/Pages/Properties';
-import PropertyDetails from '@/Pages/PropertyDetails';
+import OfferDetails from '@/Pages/OfferDetails';
+import Offers from '@/Pages/Offers';
+import Reservations from '@/Pages/Reservations';
 import type { RouteObject } from 'react-router';
  
-const publicRoutes: RouteObject[] = [
-  {
-    index: true,
-    Component: Home
-  },
-  {
-    path: 'properties',
-    Component: Properties,
-    children: [
-      {
-        path: ':id',
-        Component: PropertyDetails
-      }
-    ]
-  }
-];
+const publicRoutes: RouteObject = {
+  Component: Layout,
+  children: [
+    {
+      index: true,
+      Component: Home
+    },
+    {
+      path: 'offers',
+      children: [
+        {
+          index: true,
+          Component: Offers,
+        },
+        {
+          path: ':id',
+          Component: OfferDetails
+        }
+      ]
+    },
+    {
+      Component: RequireAuth,
+      children: [
+        {
+          path: '/reservations',
+          Component: Reservations
+        }
+      ]
+    }
+  ]
+};
 
 export default publicRoutes;
