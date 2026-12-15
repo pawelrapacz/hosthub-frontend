@@ -30,11 +30,11 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
 
   const login = useCallback(async (username: string, password: string) => {
     await api.post('/auth/login', {username, password});
-    await api.get<User>('/users/me').then(setUser);
+    api.get<User>('/users/me').then(setUser);
   }, []);
 
   const logout = useCallback(async () => {
-    await api.get('/auth/logout')
+    await api.post('/auth/logout')
     setUser(null);
   }, []);
 
