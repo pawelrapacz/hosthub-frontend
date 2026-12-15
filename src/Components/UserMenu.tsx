@@ -5,8 +5,11 @@ import { useState } from 'react';
 import { cn } from 'cn';
 
 export default function UserMenu() {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
   const [ showMenu, setShowMenu ] = useState(false);
+
+  if (isLoading)
+    return null;
 
   return (
     <div className='relative w-fit'
