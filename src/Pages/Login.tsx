@@ -53,7 +53,10 @@ export default function Login() {
           <Password id='password' ref={passwordRef} onChange={e => setPassword(e.target.value)} value={password} />
           <Button onClick={() => {}}>Zaloguj się</Button>
           <p className='text-center text-sm'>
-            Nie masz konta? <Link className='text-blue-600 underline hover:text-blue-800' to='/register'>Zarejestruj się</Link>
+            Nie masz konta?&nbsp;
+            <Link className='text-blue-600 underline hover:text-blue-800' to='/register' state={location.state}>
+              Zarejestruj się
+            </Link>
           </p>
         </form>
       </div>

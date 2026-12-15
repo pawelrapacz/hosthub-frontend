@@ -3,10 +3,12 @@ import NavButton from './Atoms/NavButton';
 import Button from './Atoms/Button';
 import { useState } from 'react';
 import { cn } from 'cn';
+import { useLocation } from 'react-router';
 
 export default function UserMenu() {
   const { user, isLoading } = useAuth();
   const [ showMenu, setShowMenu ] = useState(false);
+  const location = useLocation();
 
   if (isLoading)
     return null;
@@ -37,7 +39,7 @@ export default function UserMenu() {
           </>
         )
         : (
-          <NavButton href='/login'>Zaloguj się</NavButton>
+          <NavButton href='/login' state={{ from: location }} replace>Zaloguj się</NavButton>
         )
       }
     </div>

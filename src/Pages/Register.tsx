@@ -3,13 +3,14 @@ import { Input, NewPassword, Username } from '@/Components/Atoms/Inputs';
 import api from '@/Core/Api/api';
 import useAuth from '@/Hooks/useAuth';
 import { useEffect, useRef, useState, type SubmitEvent } from 'react';
-import { Navigate, useNavigate } from 'react-router';
+import { Navigate, useLocation, useNavigate } from 'react-router';
 
 export default function Register() {
   const { user, isLoading } = useAuth();
   const usernameRef = useRef<HTMLInputElement | null>(null);
   const errorRef = useRef<HTMLParagraphElement | null>(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [name, setName] = useState('');
   const [lastname, setLastname] = useState('');
@@ -37,7 +38,7 @@ export default function Register() {
         email
       });
 
-      navigate('/');
+      navigate('/login', { state: location.state, replace: true });
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Nieznany błąd');
     }
