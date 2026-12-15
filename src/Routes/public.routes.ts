@@ -4,6 +4,7 @@ import Account from '@/Pages/Account';
 import Home from '@/Pages/Home';
 import OfferDetails from '@/Pages/OfferDetails';
 import Offers from '@/Pages/Offers';
+import ReservationDetails from '@/Pages/ReservationDetails';
 import Reservations from '@/Pages/Reservations';
 import type { RouteObject } from 'react-router';
  
@@ -32,7 +33,16 @@ const publicRoutes: RouteObject = {
       children: [
         {
           path: '/reservations',
-          Component: Reservations
+          children: [
+            {
+              index: true,
+              Component: Reservations,
+            },
+            {
+              path: ':id',
+              Component: ReservationDetails
+            }
+          ]
         },
         {
           path: '/account',

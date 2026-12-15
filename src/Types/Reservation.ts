@@ -1,11 +1,5 @@
 import type { Property } from './Property';
-
-export type ReservationStatus = 
-  'PENDING'   |
-  'CONFIRMED' |
-  'REJECTED'  |
-  'CANCELLED' |
-  'COMPLETED';
+import type { ReservationStatus } from './ReservationStatus';
 
 export interface Reservation {
   id: number;

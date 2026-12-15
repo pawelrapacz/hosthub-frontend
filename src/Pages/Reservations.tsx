@@ -1,22 +1,18 @@
 import { useEffect, useState } from 'react';
-import type { Reservation } from '@/Types/Reservation';
 import ReservationCard from '@/Components/ReservationCard';
-import useAuth from '@/Hooks/useAuth';
 import api from '@/Core/Api/api';
+import type { UserReservation } from '@/Types/UserReservation';
 
 export default function Reservations() {
-  const [reservations, setReservations] = useState<Reservation[]>([]);
-  const { user } = useAuth();
+  const [reservations, setReservations] = useState<UserReservation[]>([]);
 
   useEffect(() => {
-    api.get<Reservation[]>(`/users/${user.id}/reservations`)
+    api.get<UserReservation[]>(`/users/me/reservations`)
       .then(setReservations)
       .catch(() => {});
   }, []);
 
   return (
-    <main>
-      {reservations.map(reservation => (<ReservationCard key={reservation.id} reservation={reservation}/>))}
-    </main>
+      reservations.map(reservation => (<ReservationCard key={reservation.id} reservation={reservation}/>))
   );
 }
