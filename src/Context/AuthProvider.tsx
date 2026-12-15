@@ -1,6 +1,6 @@
 import api from '@/Core/Api/api';
 import ApiError from '@/Core/Api/Types/ApiError';
-import type { User } from '@/Types/user';
+import type { User } from '@/Types/User';
 import { createContext, useCallback, useEffect, useState, type ReactNode } from 'react';
 
 interface AuthContextType {

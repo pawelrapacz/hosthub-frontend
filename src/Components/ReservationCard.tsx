@@ -1,4 +1,4 @@
-import type { Reservation } from '@/Types/reservation';
+import type { Reservation } from '@/Types/Reservation';
 
 export default function ReservationCard({ reservation }: { reservation: Reservation }) {
   return (

@@ -1,4 +1,4 @@
-import type { Property } from './property';
+import type { Property } from './Property';
 
 export type ReservationStatus = 
   'PENDING'   |

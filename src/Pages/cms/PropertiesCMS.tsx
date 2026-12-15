@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import type { Property } from '@/Types/property';
+import type { Property } from '@/Types/Property';
 import PropertyCard from '@/Components/PropertyCard';
 import NavButton from "@/Components/Atoms/NavButton";
 

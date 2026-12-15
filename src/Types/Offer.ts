@@ -1,4 +1,4 @@
-export default interface Offer {
+export interface Offer {
   propertyId: number;
   name: string;
   description: string;

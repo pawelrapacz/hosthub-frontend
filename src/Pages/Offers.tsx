@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import OfferCard from '@/Components/OfferCard';
 import api from '@/Core/Api/api';
-import type Offer from '@/Types/Offer';
+import type { Offer } from '@/Types/Offer';
 
 export default function Offers() {
   const [offers, setOffers] = useState<Offer[]>([]);

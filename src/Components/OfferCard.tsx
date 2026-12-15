@@ -1,4 +1,4 @@
-import type Offer from '@/Types/Offer';
+import type { Offer } from '@/Types/Offer';
 import { Link } from 'react-router';
 
 export default function OfferCard({ offer }: { offer: Offer }) {

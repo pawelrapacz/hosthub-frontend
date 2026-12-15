@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Reservation } from '@/Types/reservation';
+import type { Reservation } from '@/Types/Reservation';
 import ReservationCard from '@/Components/ReservationCard';
 import useAuth from '@/Hooks/useAuth';
 import api from '@/Core/Api/api';

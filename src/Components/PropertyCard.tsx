@@ -1,4 +1,4 @@
-import type { Property } from '@/Types/property';
+import type { Property } from '@/Types/Property';
 
 type Props = {
   property: Property;
