@@ -42,7 +42,7 @@ async function apiFetch<T = void>(url: string, options: RequestInit = {}): Promi
     return undefined as T;
 }
 
-export const api = {
+const api = {
   get: async <T = void>(url: string) => {
     return apiFetch<T>(url);
   },

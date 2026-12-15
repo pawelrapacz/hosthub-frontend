@@ -1,4 +1,5 @@
-import { api } from '@/Core/Api/api';
+import api from '@/Core/Api/api';
+import ApiError from '@/Core/Api/Types/ApiError';
 import type { User } from '@/Types/user';
 import { createContext, useCallback, useEffect, useState, type ReactNode } from 'react';
 
@@ -18,7 +19,12 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     api.get<User>('/users/me')
       .then(setUser)
-      .catch(() => {})
+      .catch((err) => {
+        if (err instanceof ApiError && err.status === 401) // unauthorized
+          setUser(null);
+        else
+          console.error(err);
+      })
       .finally(() => setIsLoading(false));
   }, []);
 

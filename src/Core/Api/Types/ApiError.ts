@@ -8,6 +8,6 @@ export default class ApiError extends Error {
     this.problem = problem;
   }
 
-  readonly status?: number;
+  readonly status: number;
   readonly problem?: ApiProblemDetail;
 }
