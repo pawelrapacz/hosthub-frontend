@@ -28,7 +28,7 @@ export default function UserMenu() {
             <div className={cn('bg-white absolute top-full mt-2 right-0 p-2 z-20 w-max flex flex-col gap-2 *:w-full', showMenu || 'invisible')}>
               <p>{user.name} {user.lastname}</p>
               <NavButton href='/reservations'>Moje rezerwacje</NavButton>
-              <NavButton href=''>Ustawienia</NavButton>
+              <NavButton href='/account'>Ustawienia</NavButton>
               <NavButton href='/logout'>Wyloguj się</NavButton>
             </div>
           </>

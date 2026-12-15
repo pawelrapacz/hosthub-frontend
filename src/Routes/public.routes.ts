@@ -1,5 +1,6 @@
 import Layout from '@/Components/Layout';
 import RequireAuth from '@/Components/RequireAuth';
+import Account from '@/Pages/Account';
 import Home from '@/Pages/Home';
 import OfferDetails from '@/Pages/OfferDetails';
 import Offers from '@/Pages/Offers';
@@ -32,6 +33,10 @@ const publicRoutes: RouteObject = {
         {
           path: '/reservations',
           Component: Reservations
+        },
+        {
+          path: '/account',
+          Component: Account
         }
       ]
     }
