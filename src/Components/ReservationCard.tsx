@@ -13,7 +13,7 @@ export default function ReservationCard({ reservation }: { reservation: UserRese
   return (
     <article className="rounded-card border border-border bg-surface p-5 shadow-sm">
       <div className="flex items-start justify-between gap-2 mb-1">
-        <Link to={`/reservation/${reservation.id}`}>
+        <Link to={`/reservations/${reservation.id}`}>
           <h2 className="font-display text-2xl font-bold leading-tight">{reservation.offer?.name}</h2>
         </Link>
       </div>
